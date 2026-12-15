@@ -152,3 +152,67 @@
   const os = /Windows/i.test(ua) ? 'win' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'mac';
   document.querySelectorAll('.dl-card').forEach(c => c.classList.toggle('on', c.dataset.os === os));
 })();
+
+// ---------- startup-grade motion ----------
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Count-up numbers when the stats strip appears.
+  const counters = document.querySelectorAll('.count');
+  const runCount = el => {
+    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+    if (reduce || to === 0) { el.textContent = to.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 1600;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = (to * e).toFixed(dec);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); } }), { threshold: 0.6 });
+  counters.forEach(c => cio.observe(c));
+
+  // Pinned tour: the step nearest the middle of the screen picks the image.
+  const steps = [...document.querySelectorAll('.step')];
+  const imgs = [...document.querySelectorAll('.stack img')];
+  const dots = [...document.querySelectorAll('.dots i')];
+  // Load every tour image up front so swaps never flash empty.
+  imgs.forEach(i => { i.loading = 'eager'; });
+  let cur = -1;
+  const pick = () => {
+    const mid = innerHeight / 2;
+    let best = 0, bd = Infinity;
+    steps.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best === cur) return;
+    cur = best;
+    steps.forEach((s, i) => s.classList.toggle('on', i === best));
+    imgs.forEach((s, i) => s.classList.toggle('on', i === best));
+    dots.forEach((s, i) => s.classList.toggle('on', i === best));
+  };
+  if (steps.length) { addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick(); }
+  dots.forEach((d, i) => d.addEventListener('click', () => steps[i].scrollIntoView({ behavior: 'smooth', block: 'center' })));
+
+  if (reduce || matchMedia('(hover: none)').matches) return;
+
+  // 3D tilt on feature cards and download cards.
+  document.querySelectorAll('.features article, .dl-card').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(800px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+
+  // Magnetic buttons.
+  document.querySelectorAll('.dl-btn:not(.off), .nav .pill').forEach(el => {
+    el.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+})();

@@ -77,6 +77,14 @@
     <span>Synced lyrics</span><b>✦</b><span>22 themes</span><b>✦</b><span>Offline playlists</span><b>✦</b><span>⌘K everything</span><b>✦</b><span>Sleep timer</span><b>✦</b><span>10-band EQ</span><b>✦</b><span>Crossfade</span><b>✦</b><span>Private stats</span><b>✦</b><span>Built in Rust</span><b>✦</b>
   </div></div>
 
+
+  <section class="stats reveal">
+    <div><b class="count" data-to="22">0</b><span>built-in themes</span></div>
+    <div><b class="count" data-to="526">0</b><span>automated tests</span></div>
+    <div><b class="count" data-to="0.08" data-dec="2">0</b><b class="unit">ms</b><span>per frame for 5,000 songs</span></div>
+    <div><b class="count" data-to="0">0</b><b class="unit">$</b><span>cost, no account needed</span></div>
+  </section>
+
   <section class="lyrics-demo reveal">
     <div class="ld-copy">
       <h2>Synced lyrics</h2>
@@ -160,13 +168,24 @@
 
   <section id="tour" class="reveal tour">
     <h2>Screenshots</h2>
-    <div class="row">
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/now.jpg" alt="Now Playing with synced lyrics" width="1600" height="1025"></div><figcaption><b>Now Playing</b> with synced lyrics.</figcaption></figure>
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/library.jpg" alt="Library as a grid of playlist covers" width="1600" height="1025"></div><figcaption><b>Library</b>: your playlists, with offline ones marked.</figcaption></figure>
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/liked.jpg" alt="Liked Songs list" width="1600" height="1025"></div><figcaption><b>Liked Songs</b></figcaption></figure>
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/local.jpg" alt="Local Files with offline playlists" width="1600" height="1025"></div><figcaption><b>Local Files</b>: music on your computer and offline playlists.</figcaption></figure>
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/queue.jpg" alt="Queue panel beside Home" width="1600" height="1025"></div><figcaption><b>Queue</b></figcaption></figure>
-      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/settings.jpg" alt="Settings with the theme picker" width="1600" height="1025"></div><figcaption><b>Settings</b></figcaption></figure>
+    <p class="sub">Scroll through the app.</p>
+    <div class="scrolly">
+      <div class="steps">
+      <div class="step" data-i="0"><span class="num">01</span><h3>Now Playing</h3><p>Big cover art next to lyrics that follow the song.</p></div>
+      <div class="step" data-i="1"><span class="num">02</span><h3>Library</h3><p>Your playlists as a grid of covers. Offline ones are marked.</p></div>
+      <div class="step" data-i="2"><span class="num">03</span><h3>Liked Songs</h3><p>Play, shuffle, download, or make the whole list work offline.</p></div>
+      <div class="step" data-i="3"><span class="num">04</span><h3>Local Files</h3><p>Music already on your computer, plus your offline playlists.</p></div>
+      <div class="step" data-i="4"><span class="num">05</span><h3>Queue</h3><p>See what plays next and drag songs to reorder them.</p></div>
+      <div class="step" data-i="5"><span class="num">06</span><h3>Settings</h3><p>Themes, accent colour, corner size, EQ and shortcuts.</p></div>
+      </div>
+      <div class="pin"><div class="frame stack">
+        <img src="shots/now.jpg" alt="Now Playing" width="1600" height="1025" class="on" loading="lazy">
+        <img src="shots/library.jpg" alt="Library" width="1600" height="1025" loading="lazy">
+        <img src="shots/liked.jpg" alt="Liked Songs" width="1600" height="1025" loading="lazy">
+        <img src="shots/local.jpg" alt="Local Files" width="1600" height="1025" loading="lazy">
+        <img src="shots/queue.jpg" alt="Queue" width="1600" height="1025" loading="lazy">
+        <img src="shots/settings.jpg" alt="Settings" width="1600" height="1025" loading="lazy">
+      </div><div class="dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i></div></div>
     </div>
     <p class="note">The songs, artists, covers and lyrics in these screenshots are made up for the demo.</p>
   </section>
