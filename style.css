@@ -307,3 +307,4 @@ section, .dl { scroll-margin-top: 80px; }
   .reveal h2 { clip-path: none; }
   .stack img { transition: none; }
 }
+.alt { text-decoration: underline; cursor: pointer; color: var(--sun2); }

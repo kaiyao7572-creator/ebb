@@ -216,3 +216,6 @@
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 })();
+
+// The Linux card's ".tar.gz" link sits inside the card link: open it on its own.
+document.querySelectorAll('.alt[data-href]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.href = a.dataset.href; }));
