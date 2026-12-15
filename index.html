@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ebb music player</title>
-<meta name="description" content="Ebb is a free music player for Mac with synced lyrics, 22 themes, offline playlists and listening stats. Windows and Linux builds are in progress.">
+<meta name="description" content="Ebb is a free music player for Mac, Windows and Linux with synced lyrics, 22 themes, offline playlists and listening stats.">
 <meta property="og:title" content="Ebb music player">
-<meta property="og:description" content="Free music player for Mac. Synced lyrics, 22 themes, offline playlists.">
+<meta property="og:description" content="Free music player for Mac, Windows and Linux. Synced lyrics, 22 themes, offline playlists.">
 <meta property="og:image" content="shots/home.jpg">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
@@ -32,7 +32,7 @@
     <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
     <img class="hero-icon" src="assets/icon.png" alt="Ebb icon" width="96" height="96">
     <h1 class="split big">Ebb</h1>
-    <p class="lede">A free music player for Mac and Linux. Windows very soon.</p>
+    <p class="lede">A free music player for Mac, Windows and Linux.</p>
 
     <div class="dl" id="download">
       <a class="dl-card on" data-os="mac" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">
@@ -41,12 +41,12 @@
         <span class="dl-btn">Download .dmg <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         <span class="dl-meta">v0.1.0 · 36 MB · Apple silicon + Intel</span>
       </a>
-      <div class="dl-card soon" data-os="win">
+      <a class="dl-card" data-os="win" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-windows-x64.zip">
         <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
         <span class="dl-name">Windows</span>
-        <span class="dl-btn off">Coming soon</span>
-        <span class="dl-meta">Windows 10 and 11</span>
-      </div>
+        <span class="dl-btn">Download .zip</span>
+        <span class="dl-meta">v0.1.0 · 19 MB · Windows 10 and 11</span>
+      </a>
       <a class="dl-card" data-os="linux" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-x86_64.AppImage">
         <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.4.4 3.2 0 .9-1.3 2.2-2.2 3.9-.8 1.6-1.2 3.3-.7 4.4-.9.5-1.9.9-1.7 1.6.3.9 2.2.8 3.6 1.4 1.3.5 2.3.9 3 .1.3-.3 1-.4 1.2-.4s.9.1 1.2.4c.7.8 1.7.4 3-.1 1.4-.6 3.3-.5 3.6-1.4.2-.7-.8-1.1-1.7-1.6.5-1.1.1-2.8-.7-4.4-.9-1.7-2.2-3-2.2-3.9 0-.8.4-1.8.4-3.2C15.6 3.9 14.2 2 12 2z"/></svg>
         <span class="dl-name">Linux</span>
@@ -216,7 +216,10 @@ brew install --cask ebb</code></pre>
           <li>Or use the <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-linux-x64.tar.gz">.tar.gz</a>. The sign-in window needs WebKitGTK 4.1.</li>
         </ol>
         <h3 style="margin-top:18px">Windows</h3>
-        <p>Being built right now. It'll show up here.</p>
+        <ol>
+          <li>Get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-windows-x64.zip">Ebb-windows-x64.zip</a> and unzip it anywhere.</li>
+          <li>Double-click <b>Ebb.exe</b>. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. Ebb isn't code-signed yet.</li>
+        </ol>
         <p class="sha">Checksums: <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
       </div>
     </div>
@@ -227,6 +230,7 @@ brew install --cask ebb</code></pre>
     <details><summary>Is it free?</summary><p>Yes. No account, no ads, no tracking.</p></details>
     <details><summary>What does it play?</summary><p>Your own music files, plus music it finds online. Optional plugins can bring your playlists over from other services.</p></details>
     <details><summary>Does it send my listening anywhere?</summary><p>No. Stats are worked out on your computer. Scrobbling to ListenBrainz or Last.fm is there if you switch it on.</p></details>
+    <details><summary>Why does Windows say "Windows protected your PC"?</summary><p>Ebb isn't code-signed, so SmartScreen doesn't recognise it yet. Click More info, then Run anyway.</p></details>
     <details><summary>Why does macOS warn me the first time?</summary><p>Apple charges $99 a year to notarize apps. Ebb isn't notarized, so macOS asks you to allow it once. The steps are above.</p></details>
   </section>
 </main>
