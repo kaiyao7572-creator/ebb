@@ -145,3 +145,10 @@
   };
   frame();
 })();
+
+// Mark the visitor's OS card.
+(() => {
+  const ua = navigator.userAgent;
+  const os = /Windows/i.test(ua) ? 'win' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'mac';
+  document.querySelectorAll('.dl-card').forEach(c => c.classList.toggle('on', c.dataset.os === os));
+})();

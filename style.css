@@ -238,3 +238,25 @@ body { transition: background .8s ease; background-attachment: fixed; }
 
 @media (prefers-reduced-motion: reduce) { .split .w { opacity: 1; transform: none; filter: none; } #sky { display: none; } }
 .waves { -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 85%); mask-image: linear-gradient(180deg, #000 10%, transparent 85%); opacity: .8; }
+
+/* ---------- plain hero + download cards ---------- */
+.hero h1.big { font-size: clamp(84px, 14vw, 168px); margin: 18px 0 6px; letter-spacing: -.05em; line-height: 1; background: linear-gradient(100deg, var(--text) 20%, var(--sun2) 60%, var(--sun)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1.big .w { background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 20px; }
+.dl { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 16px; justify-content: center; margin: 40px auto 18px; animation: up .9s .2s cubic-bezier(.2,.8,.2,1) both; }
+.dl-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px 20px; border-radius: 20px;
+  background: color-mix(in srgb, var(--bg2) 96%, transparent); border: 1px solid var(--line); color: var(--text); text-decoration: none !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; position: relative;
+}
+.dl-card .os { width: 40px; height: 40px; color: var(--text); }
+.dl-name { font-size: 22px; font-weight: 700; }
+.dl-btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px; color: #2a1408; background: linear-gradient(135deg, var(--sun), var(--sun2)); box-shadow: 0 10px 28px color-mix(in srgb, var(--sun) 35%, transparent); }
+.dl-btn.off { background: transparent; color: var(--sub); border: 1px dashed var(--line); box-shadow: none; font-weight: 600; }
+.dl-meta { font-size: 12.5px; color: var(--sub); }
+a.dl-card:hover { transform: translateY(-6px); border-color: var(--sun); box-shadow: 0 24px 50px color-mix(in srgb, var(--sun) 22%, transparent); }
+.dl-card.on { border-color: color-mix(in srgb, var(--sun) 70%, transparent); }
+.dl-card.on::before { content: "Your computer"; position: absolute; top: -11px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--sun); color: #2a1408; }
+.dl-card.soon { opacity: .75; }
+.hero .btn.code { margin-top: 6px; }
+@media (max-width: 760px) { .dl { grid-template-columns: 1fr; max-width: 320px; } }
