@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebb: a calm, fast music player</title>
+<meta name="description" content="Ebb is a free music player for Mac: synced lyrics that glide, 22 themes, offline playlists and private listening stats. Windows and Linux are on the way.">
+<meta property="og:title" content="Ebb: a calm, fast music player">
+<meta property="og:description" content="Synced lyrics that glide, 22 themes, offline playlists and private listening stats. Free for Mac.">
+<meta property="og:image" content="shots/home.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30"><span>Ebb</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#themes">Themes</a>
+    <a href="#tour">Tour</a>
+    <a href="#install">Install</a>
+    <a class="pill" href="#install">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="hero-icon" src="assets/icon.png" alt="Ebb icon" width="96" height="96">
+    <h1 class="split">Music that<br><span class="glow">moves like the tide.</span></h1>
+    <p class="lede">Ebb is a calm, fast music player. Lyrics that glide with the song, themes for every mood, playlists that work offline, and listening stats that never leave your computer.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+        Download for Mac <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </a>
+      <button class="btn code" data-copy="brew install --cask kaiyao7572-creator/ebb/ebb" title="Copy">
+        <code>brew install --cask kaiyao7572-creator/ebb/ebb</code><span class="copied">Copied</span>
+      </button>
+    </div>
+    <p class="small">Free. Apple silicon and Intel. Windows and Linux are coming.</p>
+    <div class="trust">
+      <span><b>✓</b> No account</span><span><b>✓</b> No ads</span><span><b>✓</b> No tracking</span><span><b>✓</b> 526 automated tests</span>
+    </div>
+    <div class="stage">
+      <div class="frame hero-shot" id="hero-shot">
+        <img src="shots/home.jpg" alt="Ebb's Home page with personal shelves and a mix of album covers" width="1600" height="1025">
+      </div>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M-200 80 C 40 40 280 120 520 80 S 1000 40 1240 80 S 1720 40 1800 80 V160 H-200Z"/>
+      <path class="w2" d="M-200 100 C 40 60 280 140 520 100 S 1000 60 1240 100 S 1720 60 1800 100 V160 H-200Z"/>
+      <path class="w3" d="M-200 120 C 40 90 280 150 520 120 S 1000 90 1240 120 S 1720 90 1800 120 V160 H-200Z"/>
+    </svg>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>Synced lyrics</span><b>✦</b><span>22 themes</span><b>✦</b><span>Offline playlists</span><b>✦</b><span>⌘K everything</span><b>✦</b><span>Sleep timer</span><b>✦</b><span>10-band EQ</span><b>✦</b><span>Crossfade</span><b>✦</b><span>Private stats</span><b>✦</b><span>Built in Rust</span><b>✦</b>
+    <span>Synced lyrics</span><b>✦</b><span>22 themes</span><b>✦</b><span>Offline playlists</span><b>✦</b><span>⌘K everything</span><b>✦</b><span>Sleep timer</span><b>✦</b><span>10-band EQ</span><b>✦</b><span>Crossfade</span><b>✦</b><span>Private stats</span><b>✦</b><span>Built in Rust</span><b>✦</b>
+  </div></div>
+
+  <section class="lyrics-demo reveal">
+    <div class="ld-copy">
+      <h2>Lyrics that move with you.</h2>
+      <p class="sub left">The line being sung grows and glows. The one before eases back. It's the same motion as the app, running right here.</p>
+    </div>
+    <div class="ld-box" aria-hidden="true">
+      <div class="ld-track" id="ld-track">
+        <p>the streetlights hum a quiet tune</p>
+        <p>we count the waves beneath the moon</p>
+        <p>your hand is warm, the night is new</p>
+        <p>and every song sounds more like you</p>
+        <p>so let it ebb, so let it flow</p>
+        <p>the tide knows where we need to go</p>
+        <p>the streetlights hum a quiet tune</p>
+        <p>we count the waves beneath the moon</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="reveal features">
+    <h2>Small app. Lots of care.</h2>
+    <div class="grid">
+      <article class="rise">
+        <div class="ic">♪</div>
+        <h3>Lyrics that glide</h3>
+        <p>Synced lyrics scroll with the music. The current line grows a little, the last one eases back. Scroll freely and it snaps back after three seconds.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">◐</div>
+        <h3>22 themes, or your own</h3>
+        <p>From inky Noir to soft Peach. Themes are small text files with gradients, corners and glow; edit one and the app changes while it plays.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">⇣</div>
+        <h3>Offline playlists</h3>
+        <p>Make any playlist available offline in one click. Songs you already have are linked, the rest download once.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">▲</div>
+        <h3>Your listening, kept private</h3>
+        <p>Minutes, top songs, streaks and "On repeat" shelves, worked out on your computer from a log only you have.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">⌘</div>
+        <h3>Keyboard first</h3>
+        <p>Press ⌘K to jump anywhere, play anything or change a setting. Every shortcut can be remapped.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">⚡</div>
+        <h3>Fast, for real</h3>
+        <p>Written in Rust. A list of 5,000 songs draws in under 0.1 ms a frame, so scrolling stays smooth on any Mac.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">♫</div>
+        <h3>Your files too</h3>
+        <p>Point Ebb at your music folders. MP3, FLAC, M4A, Ogg and WAV, with covers and tags read straight from the files.</p>
+      </article>
+      <article class="rise">
+        <div class="ic">☾</div>
+        <h3>The little things</h3>
+        <p>Sleep timer with a gentle fade, crossfade, a 10-band EQ, drag-to-reorder queue and media keys.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="themes" class="reveal themes">
+    <h2>Pick a mood.</h2>
+    <p class="sub">A few of the 22 built-in themes. Click to switch.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="on" data-shot="shots/home.jpg" data-sun="#ee7f57" data-sun2="#f2a65a" data-bg="#121a27" data-bg2="#1b2536">Dusk</button>
+      <button role="tab" data-shot="shots/t-noir.jpg" data-sun="#c8f560" data-sun2="#e6ff9a" data-bg="#08090a" data-bg2="#141518">Noir</button>
+      <button role="tab" data-shot="shots/t-bubblegum.jpg" data-sun="#ff7eb6" data-sun2="#ffb3d4" data-bg="#1c1024" data-bg2="#2a1730">Bubblegum</button>
+      <button role="tab" data-shot="shots/t-matcha.jpg" data-sun="#a6d98b" data-sun2="#d9e8a0" data-bg="#131b17" data-bg2="#1a2420">Matcha</button>
+      <button role="tab" data-shot="shots/t-lavender.jpg" data-sun="#9b7bea" data-sun2="#e48fc8" data-bg="#17122a" data-bg2="#231a3c">Lavender</button>
+      <button role="tab" data-shot="shots/t-peach.jpg" data-sun="#ff8a65" data-sun2="#ffb27a" data-bg="#1f1410" data-bg2="#2c1c15">Peach</button>
+    </div>
+    <div class="frame">
+      <img id="theme-shot" src="shots/home.jpg" alt="Ebb in the selected theme" width="1600" height="1025">
+    </div>
+  </section>
+
+  <section id="tour" class="reveal tour">
+    <h2>Take a look around.</h2>
+    <div class="row">
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/now.jpg" alt="Now Playing with synced lyrics" width="1600" height="1025"></div><figcaption><b>Now Playing.</b> Big art, synced lyrics, one click to start a radio.</figcaption></figure>
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/library.jpg" alt="Library as a grid of playlist covers" width="1600" height="1025"></div><figcaption><b>Library.</b> Your playlists as covers, Liked Songs first, offline ones marked.</figcaption></figure>
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/liked.jpg" alt="Liked Songs list" width="1600" height="1025"></div><figcaption><b>Liked Songs.</b> Play, shuffle, download or make it all available offline.</figcaption></figure>
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/local.jpg" alt="Local Files with offline playlists" width="1600" height="1025"></div><figcaption><b>Local Files.</b> Your own music, downloads and offline playlists in one place.</figcaption></figure>
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/queue.jpg" alt="Queue panel beside Home" width="1600" height="1025"></div><figcaption><b>Queue.</b> Drag to reorder; the playing song stays put.</figcaption></figure>
+      <figure class="rise"><div class="frame"><img loading="lazy" src="shots/settings.jpg" alt="Settings with the theme picker" width="1600" height="1025"></div><figcaption><b>Settings.</b> Everything also lives in one text file you can edit live.</figcaption></figure>
+    </div>
+    <p class="note">Every song, artist, cover and lyric in these pictures is made up for the demo.</p>
+  </section>
+
+  <section id="install" class="reveal install">
+    <h2>Install</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Homebrew</h3>
+        <pre><code>brew install --cask kaiyao7572-creator/ebb/ebb</code></pre>
+        <p>Updates with <code>brew upgrade</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Download</h3>
+        <ol>
+          <li>Get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">Ebb.dmg</a> and drag Ebb into Applications.</li>
+          <li>Open it once. macOS says it can't check the developer: Ebb isn't notarized yet (that costs money).</li>
+          <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do this once.</li>
+        </ol>
+        <p class="sha">Check your download: <code>shasum -a 256 Ebb.dmg</code> should print<br><code id="sha">419961b08f67109dd112d6a9d6f3c52a87bfc9531fba40da29efa9abdf06670c</code></p>
+      </div>
+      <div class="card soon">
+        <h3>Windows &amp; Linux</h3>
+        <p>Ebb is built with cross-platform tools, and builds for Windows and Linux are on the way.</p>
+        <a href="https://github.com/kaiyao7572-creator/ebb/releases">Watch the releases →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal faq">
+    <h2>Questions</h2>
+    <details><summary>Is it free?</summary><p>Yes. No account, no ads, no tracking.</p></details>
+    <details><summary>What does it play?</summary><p>Your own music files, plus music it finds online. Optional plugins can bring your playlists over from other services.</p></details>
+    <details><summary>Does it send my listening anywhere?</summary><p>No. Stats are worked out on your computer. Scrobbling to ListenBrainz or Last.fm is there if you switch it on.</p></details>
+    <details><summary>Why does macOS warn me the first time?</summary><p>Apple charges developers to notarize apps. Ebb is free and isn't notarized yet, so macOS asks you to confirm once (see Install).</p></details>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/icon.png" alt="" width="22" height="22">
+  <span>Ebb. Made with care, and a lot of late nights.</span>
+  <a href="https://github.com/kaiyao7572-creator/ebb">GitHub</a>
+</footer>
+
+<script src="motion.js" defer></script>
+<script>
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const img = document.getElementById('theme-shot');
+  img.classList.add('swap');
+  setTimeout(() => { img.src = b.dataset.shot; img.onload = () => img.classList.remove('swap'); }, 180);
+}));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400); } catch (e) {}
+}));
+</script>
+</body>
+</html>
