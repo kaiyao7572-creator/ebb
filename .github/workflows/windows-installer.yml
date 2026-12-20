@@ -45,7 +45,7 @@ jobs:
               "/DIconFile=$((Resolve-Path packaging\windows\wmusic.ico).Path)" packaging\windows\ebb.iss
           if ($LASTEXITCODE -ne 0) { throw "iscc failed ($LASTEXITCODE)" }
           Copy-Item (Get-ChildItem dist -Filter *-setup.exe | Select-Object -First 1).FullName dist\Ebb-setup.exe
-          "built Ebb-setup.exe for $version: $((Get-Item dist\Ebb-setup.exe).Length) bytes" | Tee-Object -Append out\report.txt
+          "built Ebb-setup.exe for ${version}: $((Get-Item dist\Ebb-setup.exe).Length) bytes" | Tee-Object -Append out\report.txt
 
       - name: Install the previous release, update it to this one, open Ebb
         run: |
