@@ -1,0 +1,107 @@
+# Builds Ebb-setup.exe for a (draft) release from the Ebb.exe in its
+# Ebb-windows-x64.zip, tests it on a clean Windows machine, then attaches it.
+# The test: install the previous release, update it to this one the way Ebb's
+# self-updater does (/UPDATE=1), and check that Ebb opens and stays running.
+# Manual only. The app's source is not in this repository.
+name: windows-installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "release tag, e.g. v0.3.4"
+        required: true
+      previous:
+        description: "released version to update from"
+        default: "0.3.2"
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      PREV: ${{ inputs.previous }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Ebb-setup.exe from the release's Ebb.exe
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          New-Item -ItemType Directory -Force out, dist | Out-Null
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p Ebb-windows-x64.zip -D dist --clobber
+          Expand-Archive dist\Ebb-windows-x64.zip -DestinationPath stage -Force
+          $stage = (Resolve-Path stage).Path
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc /Q "/DAppVersion=$version" "/DStageDir=$stage" "/DOutputDir=$((Resolve-Path dist).Path)" `
+              "/DIconFile=$((Resolve-Path packaging\windows\wmusic.ico).Path)" packaging\windows\ebb.iss
+          if ($LASTEXITCODE -ne 0) { throw "iscc failed ($LASTEXITCODE)" }
+          Copy-Item (Get-ChildItem dist -Filter *-setup.exe | Select-Object -First 1).FullName dist\Ebb-setup.exe
+          "built Ebb-setup.exe for $version: $((Get-Item dist\Ebb-setup.exe).Length) bytes" | Tee-Object -Append out\report.txt
+
+      - name: Install the previous release, update it to this one, open Ebb
+        run: |
+          function Shot($name) {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("out\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          function Ver($exe) {
+            Start-Process $exe -ArgumentList "--version" -Wait -NoNewWindow -RedirectStandardOutput out\ver.txt | Out-Null
+            (Get-Content out\ver.txt -Raw).Trim()
+          }
+          $h = Join-Path $env:RUNNER_TEMP "ebbhome"; New-Item -ItemType Directory -Force $h | Out-Null
+          $env:WMUSIC_HOME = $h
+          $exe = "$env:LOCALAPPDATA\Programs\Ebb\Ebb.exe"
+          $version = $env:TAG.TrimStart('v')
+
+          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$env:PREV/Ebb-setup.exe" -OutFile prev-setup.exe
+          $p = Start-Process .\prev-setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
+          "previous installer exit: $($p.ExitCode); installed: $(Ver $exe)" | Tee-Object -Append out\report.txt
+          $old = Start-Process $exe -PassThru; Start-Sleep 20
+
+          # What "Restart now" runs: the new installer over the running app.
+          $p = Start-Process dist\Ebb-setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/UPDATE=1" -Wait -PassThru
+          "update installer exit: $($p.ExitCode)" | Tee-Object -Append out\report.txt
+          Start-Sleep 15; Shot "1-after-update"
+          $running = Get-Process Ebb -ErrorAction SilentlyContinue
+          "relaunched after update: $([bool]$running)" | Tee-Object -Append out\report.txt
+          $running | Stop-Process -ErrorAction SilentlyContinue; Start-Sleep 3
+          $now = Ver $exe
+          "version after update: $now" | Tee-Object -Append out\report.txt
+          if ($now -notmatch [regex]::Escape($version)) { throw "expected $version after the update, got '$now'" }
+
+          $p = Start-Process $exe -PassThru -RedirectStandardError out\ebb-stderr.txt
+          Start-Sleep 15; Shot "2-opened"
+          Start-Sleep 75; Shot "3-after-90s"
+          $alive = !$p.HasExited
+          "Ebb $version still running after 90 s: $alive; window: $((Get-Process -Id $p.Id -ErrorAction SilentlyContinue).MainWindowTitle)" | Tee-Object -Append out\report.txt
+          if (!$alive) { throw "Ebb exited with code $($p.ExitCode)" }
+          $y = Get-ChildItem $h -Recurse -Filter yt-dlp.exe | Select-Object -First 1
+          $d = Get-ChildItem $h -Recurse -Filter deno.exe | Select-Object -First 1
+          "own yt-dlp: $([bool]$y); own Deno: $([bool]$d)" | Tee-Object -Append out\report.txt
+          Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+
+      - name: Attach Ebb-setup.exe to the release
+        run: gh release upload $env:TAG dist\Ebb-setup.exe -R $env:GITHUB_REPOSITORY --clobber
+
+      - name: Report
+        if: always()
+        run: Get-Content out\report.txt -ErrorAction SilentlyContinue
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-installer
+          path: out/

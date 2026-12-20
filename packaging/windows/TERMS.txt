@@ -1,0 +1,24 @@
+EBB TERMS OF USE
+
+Please read these terms. By installing Ebb you agree to them.
+
+1. Ebb is free
+Ebb costs nothing, needs no account, shows no ads and does not track you. Your library, playlists, settings and listening history stay on your computer.
+
+2. What Ebb does
+Ebb plays music from your own files and finds songs on public music services such as YouTube Music. To do that it downloads two helper tools, yt-dlp and Deno, from their official sources and keeps them up to date. It also checks for new versions of Ebb.
+
+3. Your responsibility
+You are responsible for how you use Ebb. Only play or save music you have the right to, and follow the terms of any service you use with Ebb. Ebb is not made by, endorsed by or connected to YouTube, Google, Spotify or any other music service. Plugins are made separately and come with their own terms.
+
+4. Updates
+By default Ebb downloads updates in the background and installs them only when you click Restart now. Every update is signed and checked before it installs. You can turn automatic downloads off in Settings. Before a new version opens your library, Ebb saves a backup of it on your computer.
+
+5. No warranty
+Ebb is provided "as is", without warranty of any kind. As far as the law allows, the makers of Ebb are not liable for any damage or loss that comes from using it, including lost files or data.
+
+6. Other software inside Ebb
+Ebb includes open-source software under its own licences. The full list is in THIRD-PARTY-LICENSES.html in the folder Ebb is installed in.
+
+7. Changes
+These terms can change with a new version of Ebb. Each version includes the terms that apply to it.
