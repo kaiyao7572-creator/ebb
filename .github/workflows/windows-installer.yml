@@ -14,6 +14,9 @@ on:
       previous:
         description: "released version to update from"
         default: "0.3.2"
+      page:
+        description: "sign-in page to open and photograph"
+        default: "https://www.youtube.com/"
 
 permissions:
   contents: write
@@ -26,6 +29,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ inputs.tag }}
       PREV: ${{ inputs.previous }}
+      PAGE: ${{ inputs.page }}
     defaults:
       run:
         shell: pwsh
@@ -104,22 +108,22 @@ jobs:
         run: |
           $env:WMUSIC_HOME = Join-Path $env:RUNNER_TEMP "ebbhome"
           $exe = "$env:LOCALAPPDATA\Programs\Ebb\Ebb.exe"
-          function Window($cookie) {
+          function Window($url, $cookie) {
             $start = [System.Diagnostics.ProcessStartInfo]::new($exe)
             $start.RedirectStandardOutput = $true
             $start.ArgumentList.Add("--web-login")
-            $start.ArgumentList.Add((@{ url = "https://www.youtube.com/"; cookies = @($cookie); domain = "youtube.com"; hint = "Tip: this is a test." } | ConvertTo-Json -Compress))
+            $start.ArgumentList.Add((@{ url = $url; cookies = @($cookie); domain = ([uri]$url).Host -replace "^(www|accounts)\.", ""; hint = "Tip: this is a test." } | ConvertTo-Json -Compress))
             [System.Diagnostics.Process]::Start($start)
           }
           # YSC is set on the first visit and is hidden from scripts, like a
           # sign-in cookie. Only its name is printed.
-          $p = Window "YSC"
+          $p = Window "https://www.youtube.com/" "YSC"
           $line = $p.StandardOutput.ReadLineAsync()
           if (!$line.Wait(60000)) { $p.Kill(); throw "no answer from the sign-in window in 60 s" }
           $names = ($line.Result | ConvertFrom-Json).cookies.PSObject.Properties.Name -join " "
           "sign-in window read the cookie: [$names]; closed by itself: $($p.WaitForExit(10000))" | Tee-Object -Append out\report.txt
 
-          $p = Window "no_such_cookie"
+          $p = Window $env:PAGE "no_such_cookie"
           Start-Sleep 20
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
