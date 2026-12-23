@@ -76,9 +76,9 @@ jobs:
           $old = Start-Process $exe -PassThru; Start-Sleep 20
 
           # What "Restart now" does: start the new installer, then the app
-          # exits at once (std::process::exit right after the spawn).
-          $p = Start-Process dist\Ebb-setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/UPDATE=1" -PassThru
-          Start-Sleep -Milliseconds 300
+          # exits. Here it exits 3 s late: the installer has to wait for it.
+          $p = Start-Process dist\Ebb-setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/UPDATE=1","/LOG=out\setup-log.txt" -PassThru
+          Start-Sleep 3
           $old | Stop-Process -ErrorAction SilentlyContinue
           $p.WaitForExit()
           "update installer exit: $($p.ExitCode)" | Tee-Object -Append out\report.txt

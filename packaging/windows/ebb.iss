@@ -66,3 +66,22 @@ function IsUpdate(): Boolean;
 begin
   Result := ExpandConstant('{param:UPDATE|0}') = '1';
 end;
+
+{ Ebb starts its own update and then closes. Wait up to 30 seconds until Windows
+  lets go of the old Ebb.exe. Without this the copy can stop with code 5, and
+  Ebb does not come back. Adding nothing to the file tells if it is free. }
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Exe: String;
+  Waits: Integer;
+begin
+  Result := '';
+  Exe := ExpandConstant('{app}\Ebb.exe');
+  Waits := 0;
+  while IsUpdate() and FileExists(Exe) and (Waits < 150)
+    and not SaveStringToFile(Exe, '', True) do
+  begin
+    Sleep(200);
+    Waits := Waits + 1;
+  end;
+end;
