@@ -97,6 +97,41 @@ jobs:
           "own yt-dlp: $([bool]$y); own Deno: $([bool]$d)" | Tee-Object -Append out\report.txt
           Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
 
+      # Plugins sign people in through a small window of Ebb.exe itself
+      # (WebView2). Does it open, show a page, read a cookie and close?
+      - name: Open the sign-in window
+        timeout-minutes: 5
+        run: |
+          $env:WMUSIC_HOME = Join-Path $env:RUNNER_TEMP "ebbhome"
+          $exe = "$env:LOCALAPPDATA\Programs\Ebb\Ebb.exe"
+          function Window($cookie) {
+            $start = [System.Diagnostics.ProcessStartInfo]::new($exe)
+            $start.RedirectStandardOutput = $true
+            $start.ArgumentList.Add("--web-login")
+            $start.ArgumentList.Add((@{ url = "https://www.youtube.com/"; cookies = @($cookie); domain = "youtube.com"; hint = "Tip: this is a test." } | ConvertTo-Json -Compress))
+            [System.Diagnostics.Process]::Start($start)
+          }
+          # YSC is set on the first visit and is hidden from scripts, like a
+          # sign-in cookie. Only its name is printed.
+          $p = Window "YSC"
+          $line = $p.StandardOutput.ReadLineAsync()
+          if (!$line.Wait(60000)) { $p.Kill(); throw "no answer from the sign-in window in 60 s" }
+          $names = ($line.Result | ConvertFrom-Json).cookies.PSObject.Properties.Name -join " "
+          "sign-in window read the cookie: [$names]; closed by itself: $($p.WaitForExit(10000))" | Tee-Object -Append out\report.txt
+
+          $p = Window "no_such_cookie"
+          Start-Sleep 20
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("out\4-sign-in-window.png")
+          $p.Refresh(); [void]$p.CloseMainWindow()
+          "sign-in window closed by hand: $($p.WaitForExit(10000)); answer: $($p.StandardOutput.ReadLine())" | Tee-Object -Append out\report.txt
+          "browser profile beside Ebb.exe: $(Test-Path "$exe.WebView2")" | Tee-Object -Append out\report.txt
+          Get-ChildItem $env:WMUSIC_HOME -Recurse -Filter web-login.log | Get-Content | Tee-Object -Append out\report.txt
+          if ($names -ne "YSC") { throw "the sign-in window did not read the cookie" }
+
       - name: Attach Ebb-setup.exe to the release
         run: gh release upload $env:TAG dist\Ebb-setup.exe -R $env:GITHUB_REPOSITORY --clobber
 
