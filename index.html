@@ -3,260 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ebb music player</title>
-<meta name="description" content="Ebb is a free music player for Mac, Windows and Linux with synced lyrics, 22 themes, offline playlists and listening stats.">
-<meta property="og:title" content="Ebb music player">
-<meta property="og:description" content="Free music player for Mac, Windows and Linux. Synced lyrics, 22 themes, offline playlists.">
-<meta property="og:image" content="shots/home.jpg">
+<title>Ebb, a free music player for Mac, Windows and Linux</title>
+<meta name="description" content="Ebb plays the music files on your computer and songs it finds online. Synced lyrics, offline playlists, 22 themes. Free, no account.">
+<meta property="og:title" content="Ebb, a free music player for Mac, Windows and Linux">
+<meta property="og:description" content="Plays the music files on your computer and songs it finds online. No account, no ads.">
+<meta property="og:image" content="https://kaiyao7572-creator.github.io/ebb/shots/home.jpg">
+<meta name="theme-color" content="#ee7f57">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="progress" aria-hidden="true"></div>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header class="nav">
-  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30"><span>Ebb</span></a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#themes">Themes</a>
-    <a href="#tour">Screenshots</a>
-    <a href="#faq">FAQ</a>
-    <a class="pill" href="#download">Download</a>
-  </nav>
-</header>
-
-<main id="top">
-  <section class="hero">
+<div class="sky">
+  <div class="in">
+    <header>
+      <a class="brand" href="#"><img src="assets/icon.png" alt="" width="38" height="38">Ebb</a>
+      <a class="far" href="#themes">Themes</a>
+      <a href="#install">Install</a>
+      <a class="far" href="#questions">Questions</a>
+      <a href="https://github.com/kaiyao7572-creator/ebb/releases">Releases</a>
+    </header>
+    <main class="pitch">
+      <h1>Ebb is a free music player for Mac, Windows and Linux.</h1>
+      <p>It plays the music files you already have and songs it finds online. There is no account to make and there are no ads.</p>
+      <a class="get" id="get" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">Download for Mac</a>
+      <p class="size" id="size">Version 0.3.13, 38 MB. Runs on Apple silicon and Intel.</p>
+      <p class="others">Also for <span id="others"><a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-setup.exe">Windows</a> and <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/ebb_amd64.deb">Linux</a></span>.</p>
+    </main>
     <div class="sun" aria-hidden="true"></div>
-    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img class="hero-icon" src="assets/icon.png" alt="Ebb icon" width="96" height="96">
-    <h1 class="split big">Ebb</h1>
-    <p class="lede">A free music player for Mac, Windows and Linux.</p>
+    <img class="shot window" src="shots/home.jpg" alt="The Home page of Ebb, with recent songs, an On repeat shelf and mixes" width="1600" height="1025">
+  </div>
+</div>
+<div class="waves" aria-hidden="true"></div>
 
-    <div class="dl" id="download">
-      <a class="dl-card on" data-os="mac" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">
-        <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.700 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.300-2.700 1.300-2.800 0 0-2.500-1-2.500-3.900zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-        <span class="dl-name">Mac</span>
-        <span class="dl-btn">Download .dmg <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-        <span class="dl-meta">v0.3.13 · 36 MB · Apple silicon + Intel</span>
-      </a>
-      <a class="dl-card" data-os="win" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-setup.exe">
-        <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
-        <span class="dl-name">Windows</span>
-        <span class="dl-btn">Download installer</span>
-        <span class="dl-meta">v0.3.13 · 15 MB · Windows 10 and 11 · or <span class="alt" data-href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-windows-x64.zip">.zip</span></span>
-      </a>
-      <a class="dl-card" data-os="linux" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/ebb_amd64.deb">
-        <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.4.4 3.2 0 .9-1.3 2.2-2.2 3.9-.8 1.6-1.2 3.3-.7 4.4-.9.5-1.9.9-1.7 1.6.3.9 2.2.8 3.6 1.4 1.3.5 2.3.9 3 .1.3-.3 1-.4 1.2-.4s.9.1 1.2.4c.7.8 1.7.4 3-.1 1.4-.6 3.3-.5 3.6-1.4.2-.7-.8-1.1-1.7-1.6.5-1.1.1-2.8-.7-4.4-.9-1.7-2.2-3-2.2-3.9 0-.8.4-1.8.4-3.2C15.6 3.9 14.2 2 12 2z"/></svg>
-        <span class="dl-name">Linux</span>
-        <span class="dl-btn">Download .deb</span>
-        <span class="dl-meta">v0.3.13 · 15 MB · Ubuntu, Debian, Mint · or <span class="alt" data-href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-x86_64.AppImage">AppImage</span></span>
-      </a>
-    </div>
-    <button class="btn code" data-copy="brew tap kaiyao7572-creator/ebb &amp;&amp; brew trust kaiyao7572-creator/ebb &amp;&amp; brew install --cask ebb" title="Copy the Homebrew command">
-      <code>or with Homebrew: brew install --cask ebb</code><span class="copied">Copied the full command</span>
-    </button>
-    <div class="trust">
-      <span><b>✓</b> No account</span><span><b>✓</b> No ads</span><span><b>✓</b> No tracking</span><span><b>✓</b> 578 automated tests</span>
-    </div>
-    <div class="stage">
-      <div class="frame hero-shot" id="hero-shot">
-        <img src="shots/home.jpg" alt="Ebb's Home page with personal shelves and a mix of album covers" width="1600" height="1025">
-      </div>
-    </div>
-    <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path class="w1" d="M-200 80 C 40 40 280 120 520 80 S 1000 40 1240 80 S 1720 40 1800 80 V160 H-200Z"/>
-      <path class="w2" d="M-200 100 C 40 60 280 140 520 100 S 1000 60 1240 100 S 1720 60 1800 100 V160 H-200Z"/>
-      <path class="w3" d="M-200 120 C 40 90 280 150 520 120 S 1000 90 1240 120 S 1720 90 1800 120 V160 H-200Z"/>
-    </svg>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="mq-track">
-    <span>Synced lyrics</span><b>✦</b><span>22 themes</span><b>✦</b><span>Offline playlists</span><b>✦</b><span>⌘K everything</span><b>✦</b><span>Sleep timer</span><b>✦</b><span>10-band EQ</span><b>✦</b><span>Crossfade</span><b>✦</b><span>Private stats</span><b>✦</b><span>Built in Rust</span><b>✦</b>
-    <span>Synced lyrics</span><b>✦</b><span>22 themes</span><b>✦</b><span>Offline playlists</span><b>✦</b><span>⌘K everything</span><b>✦</b><span>Sleep timer</span><b>✦</b><span>10-band EQ</span><b>✦</b><span>Crossfade</span><b>✦</b><span>Private stats</span><b>✦</b><span>Built in Rust</span><b>✦</b>
-  </div></div>
-
-
-  <section class="stats reveal">
-    <div><b class="count" data-to="22">0</b><span>built-in themes</span></div>
-    <div><b class="count" data-to="578">0</b><span>automated tests</span></div>
-    <div><b class="count" data-to="0.08" data-dec="2">0</b><b class="unit">ms</b><span>per frame for 5,000 songs</span></div>
-    <div><b class="count" data-to="0">0</b><b class="unit">$</b><span>cost, no account needed</span></div>
-  </section>
-
-  <section class="lyrics-demo reveal">
-    <div class="ld-copy">
-      <h2>Synced lyrics</h2>
-      <p class="sub left">The line being sung gets bigger and brighter, and the list scrolls to keep it in the middle. This box uses the same timing as the app.</p>
-    </div>
-    <div class="ld-box" aria-hidden="true">
-      <div class="ld-track" id="ld-track">
-        <p>the streetlights hum a quiet tune</p>
-        <p>we count the waves beneath the moon</p>
-        <p>your hand is warm, the night is new</p>
-        <p>and every song sounds more like you</p>
-        <p>so let it ebb, so let it flow</p>
-        <p>the tide knows where we need to go</p>
-        <p>the streetlights hum a quiet tune</p>
-        <p>we count the waves beneath the moon</p>
-      </div>
+<div class="in">
+  <section class="part pair lyrics">
+    <img class="shot" src="shots/now.jpg" alt="Now Playing, with the cover on the left and the current lyric line in large type" width="1600" height="1025" loading="lazy">
+    <div class="words">
+      <h2>Lyrics that keep up with the song</h2>
+      <p>The current line gets bigger. Scroll ahead to read the next verse and Ebb goes back to the right place after three seconds.</p>
+      <p>Lyrics on the internet are often a bit early or late. Press Earlier or Later until they fit.</p>
     </div>
   </section>
 
-  <section id="features" class="reveal features">
-    <h2>Features</h2>
-    <div class="grid">
-      <article class="rise">
-        <div class="ic">♪</div>
-        <h3>Synced lyrics</h3>
-        <p>Lyrics scroll with the song. If you scroll away, they come back to the current line after three seconds.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">◐</div>
-        <h3>22 themes</h3>
-        <p>Dark, light and colourful ones. Themes are small text files, so you can make your own and see changes while the app runs.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">⇣</div>
-        <h3>Offline playlists</h3>
-        <p>One click makes a playlist work without internet. Songs you already have aren't downloaded again.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">▲</div>
-        <h3>Listening stats</h3>
-        <p>Minutes listened, top songs and artists, and an "On repeat" shelf on Home. Worked out on your computer, not sent anywhere.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">⌘</div>
-        <h3>Keyboard shortcuts</h3>
-        <p>⌘K opens a search box for songs, pages and settings. You can change every shortcut.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">⚡</div>
-        <h3>Fast</h3>
-        <p>Written in Rust. A list of 5,000 songs takes under 0.1 ms per frame to draw.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">♫</div>
-        <h3>Your own files</h3>
-        <p>Add your music folders. Plays MP3, FLAC, M4A, Ogg and WAV, and reads covers and tags from the files.</p>
-      </article>
-      <article class="rise">
-        <div class="ic">☾</div>
-        <h3>Other stuff</h3>
-        <p>Sleep timer, crossfade, a 10-band EQ, a queue you can drag to reorder, and media key support.</p>
-      </article>
+  <section class="part pair lists">
+    <div>
+      <h2>Playlists that work on a plane</h2>
+      <p>Turn any playlist into an offline one and Ebb downloads the songs. It skips the ones you already have as files.</p>
+      <p>Changed your mind about a song? Take it out of the list and press Undo if that was a mistake. You can also delete the file itself. Ebb asks first and puts it in the Trash.</p>
     </div>
+    <img class="shot" src="shots/library.jpg" alt="The Library page, with playlists as covers and an Offline mark on two of them" width="1600" height="1025" loading="lazy">
   </section>
 
-  <section id="themes" class="reveal themes">
-    <h2>Themes</h2>
-    <p class="sub">6 of the 22 built-in themes. Click one to see it.</p>
-    <div class="tabs" role="tablist">
-      <button role="tab" class="on" data-shot="shots/home.jpg" data-sun="#ee7f57" data-sun2="#f2a65a" data-bg="#121a27" data-bg2="#1b2536">Dusk</button>
-      <button role="tab" data-shot="shots/t-noir.jpg" data-sun="#c8f560" data-sun2="#e6ff9a" data-bg="#08090a" data-bg2="#141518">Noir</button>
-      <button role="tab" data-shot="shots/t-bubblegum.jpg" data-sun="#ff7eb6" data-sun2="#ffb3d4" data-bg="#1c1024" data-bg2="#2a1730">Bubblegum</button>
-      <button role="tab" data-shot="shots/t-matcha.jpg" data-sun="#a6d98b" data-sun2="#d9e8a0" data-bg="#131b17" data-bg2="#1a2420">Matcha</button>
-      <button role="tab" data-shot="shots/t-lavender.jpg" data-sun="#9b7bea" data-sun2="#e48fc8" data-bg="#17122a" data-bg2="#231a3c">Lavender</button>
-      <button role="tab" data-shot="shots/t-peach.jpg" data-sun="#ff8a65" data-sun2="#ffb27a" data-bg="#1f1410" data-bg2="#2c1c15">Peach</button>
-    </div>
-    <div class="frame">
-      <img id="theme-shot" src="shots/home.jpg" alt="Ebb in the selected theme" width="1600" height="1025">
-    </div>
+  <section class="part">
+    <h2>The rest of it</h2>
+    <dl class="also">
+      <div><dt>Your own files</dt><dd>Point Ebb at your music folders. It reads MP3, FLAC, M4A, Ogg, Opus and WAV.</dd></div>
+      <div><dt>Keyboard</dt><dd>Cmd+K (Ctrl+K on Windows and Linux) searches songs, pages and settings. You can change every shortcut.</dd></div>
+      <div><dt>Sound</dt><dd>A 10-band equaliser, and crossfade if you want it.</dd></div>
+      <div><dt>Sleep timer</dt><dd>15, 30 or 60 minutes, or the end of the song.</dd></div>
+      <div><dt>What you listen to</dt><dd>Minutes, top songs and top artists. Ebb counts them on your computer and sends them nowhere.</dd></div>
+      <div><dt>Scrobbling</dt><dd>ListenBrainz and Last.fm, once you connect them.</dd></div>
+      <div><dt>Moving in</dt><dd>Import playlists from M3U8, JSPF or CSV files, or paste a list of songs. Plugins bring playlists over from other services.</dd></div>
+      <div><dt>What it does not have</dt><dd>A phone app. Your library also stays on one computer, because nothing syncs.</dd></div>
+    </dl>
   </section>
 
-  <section id="tour" class="reveal tour">
-    <h2>Screenshots</h2>
-    <p class="sub">Scroll through the app.</p>
-    <div class="scrolly">
-      <div class="steps">
-      <div class="step" data-i="0"><span class="num">01</span><h3>Now Playing</h3><p>Big cover art next to lyrics that follow the song.</p></div>
-      <div class="step" data-i="1"><span class="num">02</span><h3>Library</h3><p>Your playlists as a grid of covers. Offline ones are marked.</p></div>
-      <div class="step" data-i="2"><span class="num">03</span><h3>Liked Songs</h3><p>Play, shuffle, download, or make the whole list work offline.</p></div>
-      <div class="step" data-i="3"><span class="num">04</span><h3>Local Files</h3><p>Music already on your computer, plus your offline playlists.</p></div>
-      <div class="step" data-i="4"><span class="num">05</span><h3>Queue</h3><p>See what plays next and drag songs to reorder them.</p></div>
-      <div class="step" data-i="5"><span class="num">06</span><h3>Settings</h3><p>Themes, accent colour, corner size, EQ and shortcuts.</p></div>
-      </div>
-      <div class="pin"><div class="frame stack">
-        <img src="shots/now.jpg" alt="Now Playing" width="1600" height="1025" class="on" loading="lazy">
-        <img src="shots/library.jpg" alt="Library" width="1600" height="1025" loading="lazy">
-        <img src="shots/liked.jpg" alt="Liked Songs" width="1600" height="1025" loading="lazy">
-        <img src="shots/local.jpg" alt="Local Files" width="1600" height="1025" loading="lazy">
-        <img src="shots/queue.jpg" alt="Queue" width="1600" height="1025" loading="lazy">
-        <img src="shots/settings.jpg" alt="Settings" width="1600" height="1025" loading="lazy">
-      </div><div class="dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i></div></div>
+  <section class="part themes" id="themes">
+    <h2>22 themes, or write your own</h2>
+    <div class="pick" id="pick">
+      <button aria-pressed="true" data-shot="t-peach">Peach</button>
+      <button aria-pressed="false" data-shot="t-noir">Noir</button>
+      <button aria-pressed="false" data-shot="t-bubblegum">Bubblegum</button>
+      <button aria-pressed="false" data-shot="t-matcha">Matcha</button>
+      <button aria-pressed="false" data-shot="t-lavender">Lavender</button>
+      <button aria-pressed="false" data-shot="home">Dusk</button>
     </div>
-    <p class="note">The songs, artists, covers and lyrics in these screenshots are made up for the demo.</p>
+    <img class="shot" id="theme" src="shots/t-peach.jpg" alt="Ebb in the Peach theme" width="1600" height="1025" loading="lazy">
+    <p class="fine">The other 16 are Midnight, Amoled, Catppuccin, Nord, Rosé, Gruvbox, Tokyo Night, Sunset, Forest, Paper, Latte, Shore, Aurora, Frost, Vinyl and Contrast. A theme is a small text file, and Ebb shows your edits while it runs.</p>
+    <p class="fine">The songs, artists and covers in these pictures are invented.</p>
   </section>
+</div>
 
-  <section id="install" class="reveal install">
-    <h2>How to install</h2>
-    <div class="cols">
-      <div class="card">
-        <h3>Mac: with Homebrew</h3>
-        <pre><code>brew tap kaiyao7572-creator/ebb
+<div class="sand">
+  <div class="in">
+    <section id="install">
+      <h2>Install</h2>
+      <div class="system">
+        <h3>Mac</h3>
+        <div>
+          <ol>
+            <li>Open <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">Ebb.dmg</a> and drag Ebb into Applications.</li>
+            <li>Open Ebb. macOS says that it cannot check the developer.</li>
+            <li>Go to System Settings, then Privacy &amp; Security. Scroll down and click <b>Open Anyway</b>. You do this once.</li>
+          </ol>
+          <p>Or use Homebrew:</p>
+          <pre><code>brew tap kaiyao7572-creator/ebb
 brew trust kaiyao7572-creator/ebb
 brew install --cask ebb</code></pre>
-        <p>Ebb updates itself after that.</p>
+          <p>To check the download, run <code>shasum -a 256 Ebb.dmg</code>. It prints <code id="sha">1c7e63a1bcfe77438415d643033c0d576c19b85f87bc226d0f5748112a2eca39</code></p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Mac: from the .dmg</h3>
-        <ol>
-          <li>Get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">Ebb.dmg</a> and drag Ebb into Applications.</li>
-          <li>Open it. macOS will say it can't check the developer, because Ebb isn't notarized with Apple yet.</li>
-          <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do this once.</li>
-        </ol>
-        <p class="sha">Check your download: <code>shasum -a 256 Ebb.dmg</code> should print<br><code id="sha">1c7e63a1bcfe77438415d643033c0d576c19b85f87bc226d0f5748112a2eca39</code></p>
+      <div class="system">
+        <h3>Windows 10 and 11</h3>
+        <div>
+          <ol>
+            <li>Open <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-setup.exe">Ebb-setup.exe</a>.</li>
+            <li>Windows shows "Windows protected your PC". Click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>Follow the installer. It does not need an admin password.</li>
+          </ol>
+          <p>There is also a <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-windows-x64.zip">.zip</a> with Ebb.exe in it, if you do not want an installer.</p>
+        </div>
       </div>
-      <div class="card" id="winlinux">
-        <h3>Windows</h3>
-        <ol>
-          <li>Get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-setup.exe">Ebb-setup.exe</a> and open it.</li>
-          <li>Windows says "Windows protected your PC" because Ebb isn't code-signed: click <b>More info</b>, then <b>Run anyway</b>.</li>
-          <li>Click <b>Next</b>, tick <b>I accept the agreement</b> (the terms of use), then <b>Next</b>, <b>Install</b> and <b>Finish</b>. Ebb opens. No admin password needed.</li>
-          <li>Later, press the Windows key and type <b>Ebb</b> to open it.</li>
-        </ol>
-        <p class="sha">Prefer no installer? The <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-windows-x64.zip">.zip</a> has Ebb.exe; unzip and run it.</p>
-        <h3 style="margin-top:18px">Linux</h3>
-        <ol>
-          <li>Ubuntu, Debian, Mint: get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/ebb_amd64.deb">the .deb</a> and double-click it, or run <code>sudo apt install ./ebb_amd64.deb</code>. It installs everything Ebb needs.</li>
-          <li>Other distros: <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-x86_64.AppImage">AppImage</a> (<code>chmod +x</code>, then run) or <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-linux-x64.tar.gz">.tar.gz</a>. Needs GTK 3 and WebKitGTK 4.1 installed.</li>
-        </ol>
-        <p class="sha">Checksums: <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+      <div class="system">
+        <h3>Linux</h3>
+        <div>
+          <p>On Ubuntu, Debian or Mint, get <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/ebb_amd64.deb">the .deb</a>:</p>
+          <pre><code>sudo apt install ./ebb_amd64.deb</code></pre>
+          <p>On other systems, use the <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-x86_64.AppImage">AppImage</a> or the <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-linux-x64.tar.gz">.tar.gz</a>. Both need GTK 3 and WebKitGTK 4.1.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="faq" class="reveal faq">
-    <h2>FAQ</h2>
-    <details><summary>Is it free?</summary><p>Yes. No account, no ads, no tracking.</p></details>
-    <details><summary>Does it update itself?</summary><p>Yes, from 0.2.0 on. New versions download in the background and install when you click Restart now, never in the middle of a song. Every update is signed and checked before it installs. You can switch automatic downloads off in Settings and get asked first instead.</p></details>
-    <details><summary>What does it play?</summary><p>Your own music files, plus music it finds online. Optional plugins can bring your playlists over from other services.</p></details>
-    <details><summary>Does it send my listening anywhere?</summary><p>No. Stats are worked out on your computer. Scrobbling to ListenBrainz or Last.fm is there if you switch it on.</p></details>
-    <details><summary>Why does Windows say "Windows protected your PC"?</summary><p>Ebb isn't code-signed, so SmartScreen doesn't recognise it yet. Click More info, then Run anyway.</p></details>
-    <details><summary>Why does macOS warn me the first time?</summary><p>Apple charges $99 a year to notarize apps. Ebb isn't notarized, so macOS asks you to allow it once. The steps are above.</p></details>
-  </section>
-</main>
+    <section class="asked" id="questions">
+      <h2>Questions</h2>
+      <dl>
+        <div><dt>Why do macOS and Windows warn me?</dt><dd>Both want developers to pay for a certificate. Apple's costs $99 a year. Ebb does not have one, so you have to allow it yourself the first time.</dd></div>
+        <div><dt>Does it update itself?</dt><dd>Yes. It downloads a new version in the background, checks the signature and installs it when you click Restart now. In Settings you can make it ask before it downloads.</dd></div>
+        <div><dt>Does it send my listening anywhere?</dt><dd>Only if you connect ListenBrainz or Last.fm.</dd></div>
+      </dl>
+    </section>
 
-<footer>
-  <img src="assets/icon.png" alt="" width="22" height="22">
-  <span>Ebb 0.3.13</span>
-  <a href="https://github.com/kaiyao7572-creator/ebb">GitHub</a>
-</footer>
+    <footer><span>Ebb 0.3.13</span><a href="https://github.com/kaiyao7572-creator/ebb/releases">Release notes</a><a href="https://github.com/kaiyao7572-creator/ebb/issues">Report a problem</a></footer>
+  </div>
+</div>
 
-<script src="motion.js" defer></script>
 <script>
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  const img = document.getElementById('theme-shot');
-  img.classList.add('swap');
-  setTimeout(() => { img.src = b.dataset.shot; img.onload = () => img.classList.remove('swap'); }, 180);
-}));
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400); } catch (e) {}
-}));
+// Offer the file for the visitor's system first.
+const base = 'https://github.com/kaiyao7572-creator/ebb/releases/latest/download/';
+const systems = {
+  Mac: ['Ebb.dmg', 'Version 0.3.13, 38 MB. Runs on Apple silicon and Intel.'],
+  Windows: ['Ebb-setup.exe', 'Version 0.3.13, 15 MB. For Windows 10 and 11.'],
+  Linux: ['ebb_amd64.deb', 'Version 0.3.13, 16 MB. For Ubuntu, Debian and Mint. <a href="#install">Other systems</a>'],
+};
+const agent = navigator.userAgent;
+const mine = /Windows/.test(agent) ? 'Windows' : /Linux|X11/.test(agent) && !/Android/.test(agent) ? 'Linux' : 'Mac';
+const get = document.getElementById('get');
+get.href = base + systems[mine][0];
+get.textContent = 'Download for ' + mine;
+document.getElementById('size').innerHTML = systems[mine][1];
+document.getElementById('others').innerHTML = Object.keys(systems).filter(s => s !== mine)
+  .map(s => '<a href="' + base + systems[s][0] + '">' + s + '</a>').join(' and ');
+
+document.getElementById('pick').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  for (const b of e.currentTarget.children) b.setAttribute('aria-pressed', b === button);
+  const picture = document.getElementById('theme');
+  picture.src = 'shots/' + button.dataset.shot + '.jpg';
+  picture.alt = 'Ebb in the ' + button.textContent + ' theme';
+});
 </script>
 </body>
 </html>
