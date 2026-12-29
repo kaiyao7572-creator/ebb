@@ -27,7 +27,7 @@
       <h1>Ebb is a free music player for Mac, Windows and Linux.</h1>
       <p>It plays the music files you already have and songs it finds online. There is no account to make and there are no ads.</p>
       <a class="get" id="get" href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb.dmg">Download for Mac</a>
-      <p class="size" id="size">Version 0.3.13, 38 MB. Runs on Apple silicon and Intel.</p>
+      <p class="size" id="size">Version 0.3.14, 38 MB. Runs on Apple silicon and Intel.</p>
       <p class="others">Also for <span id="others"><a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/Ebb-setup.exe">Windows</a> and <a href="https://github.com/kaiyao7572-creator/ebb/releases/latest/download/ebb_amd64.deb">Linux</a></span>.</p>
     </main>
     <div class="sun" aria-hidden="true"></div>
@@ -101,7 +101,7 @@
           <pre><code>brew tap kaiyao7572-creator/ebb
 brew trust kaiyao7572-creator/ebb
 brew install --cask ebb</code></pre>
-          <p>To check the download, run <code>shasum -a 256 Ebb.dmg</code>. It prints <code id="sha">1c7e63a1bcfe77438415d643033c0d576c19b85f87bc226d0f5748112a2eca39</code></p>
+          <p>To check the download, run <code>shasum -a 256 Ebb.dmg</code>. It prints <code id="sha">392d17a8d06b0163f0d678a53224a82a636a6b6f0b4352611040a25dfaa49235</code></p>
         </div>
       </div>
       <div class="system">
@@ -134,7 +134,7 @@ brew install --cask ebb</code></pre>
       </dl>
     </section>
 
-    <footer><span>Ebb 0.3.13</span><a href="https://github.com/kaiyao7572-creator/ebb/releases">Release notes</a><a href="https://github.com/kaiyao7572-creator/ebb/issues">Report a problem</a></footer>
+    <footer><span>Ebb 0.3.14</span><a href="https://github.com/kaiyao7572-creator/ebb/releases">Release notes</a><a href="https://github.com/kaiyao7572-creator/ebb/issues">Report a problem</a></footer>
   </div>
 </div>
 
@@ -142,9 +142,9 @@ brew install --cask ebb</code></pre>
 // Offer the file for the visitor's system first.
 const base = 'https://github.com/kaiyao7572-creator/ebb/releases/latest/download/';
 const systems = {
-  Mac: ['Ebb.dmg', 'Version 0.3.13, 38 MB. Runs on Apple silicon and Intel.'],
-  Windows: ['Ebb-setup.exe', 'Version 0.3.13, 15 MB. For Windows 10 and 11.'],
-  Linux: ['ebb_amd64.deb', 'Version 0.3.13, 16 MB. For Ubuntu, Debian and Mint. <a href="#install">Other systems</a>'],
+  Mac: ['Ebb.dmg', 'Version 0.3.14, 38 MB. Runs on Apple silicon and Intel.'],
+  Windows: ['Ebb-setup.exe', 'Version 0.3.14, 15 MB. For Windows 10 and 11.'],
+  Linux: ['ebb_amd64.deb', 'Version 0.3.14, 16 MB. For Ubuntu, Debian and Mint. <a href="#install">Other systems</a>'],
 };
 const agent = navigator.userAgent;
 const mine = /Windows/.test(agent) ? 'Windows' : /Linux|X11/.test(agent) && !/Android/.test(agent) ? 'Linux' : 'Mac';
